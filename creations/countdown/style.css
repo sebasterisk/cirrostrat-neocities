@@ -1,0 +1,285 @@
+@font-face {
+    font-family: Gotham;
+    src: url(/fonts/gotham.otf);
+}
+@font-face {
+    font-family: Gotham;
+    src: url(/fonts/gotham-b.otf);
+    font-weight: bold;
+}
+@font-face {
+    font-family: Gotham;
+    src: url(/fonts/gotham-i.otf);
+    font-style: italic;
+}
+@font-face {
+    font-family: Gotham;
+    src: url(/fonts/gotham-bi.otf);
+    font-weight: bold;
+    font-style: italic;
+}
+@font-face {
+    font-family: Gotham;
+    src: url(/fonts/gotham-c.otf);
+    font-stretch: condensed;
+}
+@font-face {
+    font-family: Gotham;
+    src: url(/fonts/gotham-ci.otf);
+    font-stretch: condensed;
+    font-style: italic;
+}
+@font-face {
+    font-family: Gotham;
+    src: url(/fonts/gotham-xc.otf);
+    font-stretch: semi-condensed;
+}
+
+:root {
+    color-scheme: dark;
+    --bg: #0b1220;
+    --panel: #300716;
+    --panel-soft:#5f1932;
+    --text: #f0d4de;
+    --muted: #b37188;
+    --accent: #b37188;
+    --accent-strong: #ff84a9;
+    --line: rgba(196, 213, 238, 0.12);
+
+    --color-sat: #f82573;
+    --color-subsat: #ff84a9;
+
+    --color-emph: #f1dde4;
+    --color-norm: #f0d4de;
+    --color-sub: #b37188;
+    --color-less-dark: #752d49;
+    --color-content-back: #300716;
+    --color-content-back2: #270411;
+    --color-dark: #5f1932;
+    --color-background: #150007;
+    --color-darkbackground: #0e0005;
+    --color-superbackground: #070003;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 52px 20px;
+    background: var(--color-background);
+    color: var(--text);
+    font-family: Gotham;
+}
+
+main { width: min(900px, 100%); margin: 0 auto; }
+
+header { margin-bottom: 30px; }
+.eyebrow {
+    margin: 0 0 10px;
+    color: var(--accent);
+    font-size: 0.75rem;
+    font-weight: 750;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
+h1 {
+    margin: 0;
+    font-size: clamp(4rem, 5vw, 5rem);
+    letter-spacing: -0.02em;
+    font-stretch: condensed;
+    font-weight: bold;
+    line-height: 1.05;
+}
+.intro { margin: 12px 0 0; color: var(--muted); }
+
+.next-card {
+    position: relative;
+    overflow: hidden;
+    padding: clamp(25px, 5vw, 42px);
+    border: 2px solid #f82573;
+    background: var(--color-content-back);
+    box-shadow: 0 22px 60px rgba(0, 0, 0, 0.24);
+    transition: all 0.75s ease-out;
+}
+
+.next-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 17px;
+    color: var(--accent-strong);
+    font-size: 0.76rem;
+    font-weight: 800;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+}
+.next-label::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 12px var(--accent);
+}
+.next-event {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 8px;
+}
+.next-date {
+    margin: 0;
+    font-size: clamp(1.8rem, 5vw, 2.8rem);
+    font-weight: 750;
+    letter-spacing: -0.04em;
+}
+.target-time { margin: 8px 0 27px; color: var(--muted); }
+
+/* Square image placeholders: replace these with <img> elements later. */
+.event-icon {
+    display: grid;
+    place-items: center;
+    flex: 0 0 auto;
+    width: 64px;
+    aspect-ratio: 1;
+    overflow: hidden;
+    border: 1px dashed rgba(184, 242, 232, 0.42);
+    border-radius: 12px;
+    background: linear-gradient(135deg, rgba(139, 213, 202, 0.13), rgba(139, 213, 202, 0.035));
+    color: var(--accent);
+    font-size: 0.62rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+}
+.event-icon.small {
+    width: 54px;
+    border-color: var(--line);
+    border-radius: 10px;
+    color: var(--muted);
+    background: rgba(5, 15, 27, 0.22);
+}
+.date-info {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+}
+
+.timer {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+}
+.time-unit {
+    min-width: 0;
+    padding: 16px 8px 13px;
+    border: 1px solid rgba(222, 240, 255, 0.12);
+    border-radius: 4px;
+    background: rgba(5, 15, 27, 0.28);
+    text-align: center;
+}
+.time-value {
+    display: block;
+    font-size: clamp(2rem, 5vw, 7rem);
+    font-variant-numeric: tabular-nums;
+    font-weight: 760;
+    font-stretch: semi-condensed;
+    letter-spacing: -0.045em;
+    line-height: 1.1;
+}
+.time-label {
+    display: block;
+    margin-top: 7px;
+    color: var(--muted);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.section-heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    margin: 34px 2px 14px;
+}
+.section-heading h2 { margin: 0; font-size: 1rem; letter-spacing: -0.01em; }
+.section-heading span { color: var(--muted); font-size: 0.78rem; }
+
+.other-dates { display: grid; gap: 10px; }
+.date-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 18px 20px;
+    border: 1px solid var(--line);
+    background: var(--panel);
+    box-shadow: 0 0 10px var(--color-superbackground);
+}
+.date-card.is-next { 
+    border: 2px solid #f82573; background: var(--panel-soft); 
+    animation-name: rub;
+    animation-duration: 2s;
+    animation-iteration-count: infinite;
+    animation-timing-function: ease-in-out;
+}
+.date-name { margin: 0; font-size: 1rem; font-weight: 680; }
+.date-sub { margin: 5px 0 0; color: var(--muted); font-size: 0.8rem; }
+.date-countdown {
+    flex: 0 0 auto;
+    color: var(--accent-strong);
+    font-size: 0.85rem;
+    font-variant-numeric: tabular-nums;
+    font-weight: 800;
+    text-align: right;
+}
+.date-card.passed .date-countdown { color: var(--muted); }
+
+footer { margin-top: 24px; color: var(--muted); font-size: 0.75rem; text-align: center; }
+
+@media (max-width: 520px) {
+    body { padding: 35px 15px; }
+    .timer { gap: 6px; }
+    .time-unit { padding: 13px 4px 11px; }
+    .date-card { align-items: center; padding: 14px; gap: 10px; }
+    .date-info { gap: 10px; }
+    .event-icon.small { width: 44px }
+    .date-name { font-size: 0.9rem; }
+    .date-countdown { max-width: 42%; font-size: 0.72rem; }
+    .next-event { gap: 13px; }
+    .next-event .event-icon { width: 54px; }
+}
+
+@keyframes flash {
+    0% {
+        background-color: #39091a;
+    }
+
+    100% {
+        background-color: var(--color-content-back);
+    }
+}
+
+@keyframes rub {
+    0% {
+        background-color: #39091a;
+    }
+
+    50% {
+        background-color: var(--color-content-back);
+    }
+
+    100% {
+        background-color: #39091a;
+    }
+}
+
+.flash {
+    animation-name: flash;
+    animation-duration: 1s;
+    animation-iteration-count: infinite;
+    animation-timing-function: ease-out;
+}

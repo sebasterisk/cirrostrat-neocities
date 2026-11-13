@@ -571,3 +571,7 @@ p:first-of-type{
 code{
     font-size: 12pt;
 }
+
+.hang{
+    text-indent: 10px hanging;
+}

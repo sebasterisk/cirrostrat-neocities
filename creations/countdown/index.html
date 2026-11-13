@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#101827" />
+  <title>Countdowns</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">cirrostrat</p>
+      <h1>countdowns</h1>
+    </header>
+
+    <section class="next-card" aria-live="polite" aria-label="Next upcoming date">
+      <div class="next-label">Up next</div>
+      <div class="next-event">
+        <h2 class="next-date" id="next-date">November 21, 2026</h2>
+      </div>
+      <div class="timer" id="main-timer">
+        <div class="time-unit"><span class="time-value" id="days">—</span><span class="time-label">Days</span></div>
+        <div class="time-unit"><span class="time-value" id="hours">—</span><span class="time-label">Hours</span></div>
+        <div class="time-unit"><span class="time-value" id="minutes">—</span><span class="time-label">Minutes</span></div>
+        <div class="time-unit"><span class="time-value" id="seconds">—</span><span class="time-label">Seconds</span></div>
+      </div>
+    </section>
+
+    <div class="section-heading">
+      <h2>COMING UP</h2>
+    </div>
+    <section class="other-dates" id="date-list" aria-label="All countdowns"></section>
+  </main>
+
+  <script>
+    const events = [
+      { label: "Capital Beltway Challenge", date: "2026-11-21T08:30:00-05:00" },
+      { label: "Hereford Zone Stampede",  date: "2026-12-05T08:30:00-05:00" },
+      { label: "Sugar Rush Signature Event",   date: "2027-01-03T13:30:00-05:00" },
+      { label: "Calvert Hall Cardinal Classic", date: "2027-01-16T08:30:00-05:00" },
+      { label: "Blakefield Robotics Challenge", date: "2027-01-23T08:30:00-05:00" }
+    ].map(event => ({ ...event, timestamp: new Date(event.date).getTime() }));
+
+    const dateList = document.getElementById("date-list");
+    const cards = events.map((event, index) => {
+      const card = document.createElement("article");
+      card.className = "date-card";
+      card.innerHTML = `
+        <div class="date-info">
+          <div>
+            <h3 class="date-name">${event.label}</h3>
+          </div>
+        </div>
+        <div class="date-countdown" id="small-countdown-${index}"></div>
+      `;
+      dateList.appendChild(card);
+      return card;
+    });
+
+    const pad = value => String(value).padStart(2, "0");
+
+    function getParts(milliseconds) {
+      const totalSeconds = Math.max(0, Math.floor(milliseconds / 1000));
+      return {
+        days: Math.floor(totalSeconds / 86400),
+        hours: Math.floor((totalSeconds % 86400) / 3600),
+        minutes: Math.floor((totalSeconds % 3600) / 60),
+        seconds: totalSeconds % 60
+      };
+    }
+
+    function update() {
+      const now = Date.now();
+      const nextIndex = events.findIndex(event => event.timestamp > now);
+
+      document.querySelector(".next-card").classList.add("flash");
+      
+      if (nextIndex === -1) {
+        document.querySelector(".next-label").textContent = "All dates passed";
+        document.getElementById("next-date").textContent = "See you next time";
+        document.getElementById("main-timer").innerHTML = "<p class='target-time'>All listed countdowns have finished.</p>";
+      } else {
+        const next = events[nextIndex];
+        document.getElementById("next-date").textContent = next.label;
+        const remaining = next.timestamp - now;
+        const parts = getParts(remaining);
+        document.getElementById("days").textContent = parts.days;
+        document.getElementById("hours").textContent = pad(parts.hours);
+        document.getElementById("minutes").textContent = pad(parts.minutes);
+        document.getElementById("seconds").textContent = pad(parts.seconds);
+      }
+
+      events.forEach((event, index) => {
+        const remaining = event.timestamp - now;
+        const countdown = document.getElementById(`small-countdown-${index}`);
+        if (remaining <= 0) {
+          countdown.textContent = "Completed";
+          cards[index].classList.add("passed");
+          cards[index].classList.remove("is-next");
+        } else {
+          const parts = getParts(remaining);
+          countdown.textContent = `${parts.days}d ${pad(parts.hours)}h ${pad(parts.minutes)}m`;
+          cards[index].classList.remove("passed", "is-next");
+          if (index === nextIndex) cards[index].classList.add("is-next");
+        }
+      });
+    }
+
+    update();
+    setInterval(update, 1000);
+  </script>
+</body>
+</html>
